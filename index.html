@@ -1,18 +1,17 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thierry Savaria — Hockey Analytics</title>
-<meta name="description" content="Hockey analytics portfolio — data platforms, player evaluation models, and coach-facing tools built for NCAA Division 1 programs.">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Thierry Savaria | Hockey Analytics</title>
+<meta content="Hockey analytics portfolio: data platforms, player evaluation models, and coach-facing tools built for NCAA Division 1 programs." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet"/>
 <style>
 /* ============================================================
-   TOKENS — palette drawn from a vintage arena game-day program:
+   TOKENS: palette drawn from a vintage arena game-day program:
    aged cream stock, forest-green ink, brass-gold for results.
    ============================================================ */
 :root{
@@ -29,7 +28,7 @@
   --mono:    'IBM Plex Mono', ui-monospace, monospace;
 
   --gut: clamp(20px, 5vw, 64px);
-  --maxw: 1080px;
+  --maxw: 1240px;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -205,6 +204,37 @@ a:focus-visible{outline:2px solid var(--goal-red);outline-offset:3px;border-radi
   background:var(--ice);
 }
 
+/* ---------- FIGURES ----------
+   Screenshots sit on the page like plates in a printed program: a hairline
+   rule, a brass caption, no drop shadow. */
+.fig{margin:22px 0 4px}
+.fig img{cursor:zoom-in;
+  display:block;width:100%;height:auto;
+  border:1px solid var(--edge);
+  background:var(--sheet);
+}
+.fig figcaption{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  color:var(--ink-soft);margin-top:8px;line-height:1.5;
+}
+.fig figcaption b{color:var(--goal-red);font-weight:600}
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,6vw,72px);align-items:center}
+.about-photo{margin:0;order:2}
+.about-grid .prose p{max-width:none}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--edge);background:var(--sheet)}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}.about-photo{order:-1;max-width:240px}}
+.cgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr);gap:clamp(24px,3.5vw,48px);align-items:start;margin-top:18px}
+.cgrid .ctext{min-width:0}
+.cfigs{min-width:0;display:flex;flex-direction:column;gap:20px}
+.cfigs .fig{margin:0}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}.cfigs{margin-top:6px}}
+.figrow3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0 4px}
+.figrow3 .fig{margin:0}
+@media (max-width:820px){.figrow3{grid-template-columns:1fr}}
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 4px}
+.figrow .fig{margin:0}
+@media (max-width:720px){.figrow{grid-template-columns:1fr}}
+
 /* ---------- LINK ROW ---------- */
 .links{
   display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;
@@ -271,151 +301,160 @@ a:focus-visible{outline:2px solid var(--goal-red);outline-offset:3px;border-radi
   font-family:var(--mono);font-size:11px;color:var(--ink-soft);
   letter-spacing:.04em;margin-top:28px;
 }
+.lb{position:fixed;inset:0;background:rgba(20,28,22,.88);display:none;align-items:center;justify-content:center;z-index:99;padding:3vw;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border:1px solid var(--edge);background:var(--sheet)}
 </style>
 </head>
-
 <body>
-
 <nav class="nav">
-  <div class="nav-inner">
-    <a class="nav-name" href="#top">Thierry Savaria</a>
-    <div class="nav-links">
-      <a href="#bu">Boston University</a>
-      <a href="#niagara">Niagara</a>
-      <a href="#toolkit">Toolkit</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
+<div class="nav-inner">
+<a class="nav-name" href="#top">Thierry Savaria</a>
+<div class="nav-links">
+<a href="#bu">Boston University</a>
+<a href="#niagara">Niagara</a>
+<a href="#research">Research</a>
+<a href="#toolkit">Toolkit</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
 </nav>
-
 <main id="top">
-
-  <!-- ================= HERO ================= -->
-  <header class="hero wrap">
-    <span class="eyebrow">Hockey Analytics · Boston University Terriers</span>
-    <h1>Numbers a coach<br>can trust in<br>ten seconds.</h1>
-    <p class="hero-thesis">
-      I build the data systems hockey staffs actually use — from <em>vendor API quirks</em>,
-      through statistical modelling, to the page a coach reads before puck drop.
+<!-- ================= HERO ================= -->
+<header class="hero wrap">
+<span class="eyebrow">Hockey Analytics · Boston University Terriers</span>
+<h1>Numbers a coach<br/>can trust in<br/>ten seconds.</h1>
+<p class="hero-thesis">
+      I build the data systems hockey staffs actually use, from <em>vendor API quirks</em>,
+      through statistical modeling, to the page a coach reads before puck drop.
     </p>
-
-    <div class="boxscore">
-      <div class="bs-cell">
-        <span class="bs-val">2021</span>
-        <span class="bs-key">In sport since</span>
-      </div>
-      <div class="bs-cell">
-        <span class="bs-val">4</span>
-        <span class="bs-key">Pro teams</span>
-      </div>
-      <div class="bs-cell">
-        <span class="bs-val">2</span>
-        <span class="bs-key">NCAA programs</span>
-      </div>
-      <div class="bs-cell">
-        <span class="bs-val">1</span>
-        <span class="bs-key">National federation</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- ================= ABOUT ================= -->
-  <section class="section wrap" id="about">
-    <div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Profile</span></div>
-    <h2 class="sec-title">From spreadsheets to shipped analytics products</h2>
-    <div class="prose">
-      <p>
+<div class="boxscore">
+<div class="bs-cell">
+<span class="bs-val">2021</span>
+<span class="bs-key">In sport since</span>
+</div>
+<div class="bs-cell">
+<span class="bs-val">4</span>
+<span class="bs-key">Pro teams</span>
+</div>
+<div class="bs-cell">
+<span class="bs-val">2</span>
+<span class="bs-key">NCAA programs</span>
+</div>
+<div class="bs-cell">
+<span class="bs-val">1</span>
+<span class="bs-key">National federation</span>
+</div>
+</div>
+</header>
+<!-- ================= ABOUT ================= -->
+<section class="section wrap" id="about">
+<div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Profile</span></div>
+<h2 class="sec-title">From spreadsheets to shipped analytics products</h2>
+<div class="about-grid">
+<figure class="about-photo">
+<img src="img/portrait.jpg" alt="Thierry Savaria" width="880" height="1100" loading="lazy">
+</figure>
+<div class="prose">
+<p>
         I'm Director of Analytics for the Boston University Terriers men's Division 1 hockey team
         and a Master of Management in Analytics student at McGill University. Before BU, I spent two
         seasons as a hockey operations assistant at Niagara University, where I started with no
         coding background and left behind automated systems the program still runs on.
       </p>
-      <p>
-        My work sits in the gap between hockey operations and data — getting the numbers right, then
+<p>
+        My work sits in the gap between hockey operations and data; getting the numbers right, then
         presenting them so a coach can act on them without a training session. A model nobody uses
         isn't an analytics program.
       </p>
-      <p>
+<p>
         Earlier roles across sales, marketing, partnerships, event management and community
-        relations — including the Montreal Victoire of the PWHL, where I joined mid-season to
-        improve business systems — taught me the operational side of a hockey organization
+        relations, including the Montreal Victoire of the PWHL, where I joined mid-season to improve business systems, taught me the operational side of a hockey organization
         before I ever touched its data. I'm targeting an analytics role with an NHL club after my
         Master's.
       </p>
-    </div>
-  </section>
+</div>
+</div>
+</section>
+<!-- ================= BOSTON UNIVERSITY ================= -->
+<section class="section wrap" id="bu">
+<div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Current</span></div>
+<h2 class="sec-title">Boston University Terriers</h2>
+<p class="sec-meta">Director of Analytics · NCAA Division 1 · 2026 offseason →</p>
+<!-- ANALYTICS WEBSITE -->
+<article class="card card--flagship">
+<span class="card-tag">Analytics website</span>
+<h3>BU Hockey Analytics Platform</h3>
 
-  <!-- ================= BOSTON UNIVERSITY ================= -->
-  <section class="section wrap" id="bu">
-    <div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Current</span></div>
-    <h2 class="sec-title">Boston University Terriers</h2>
-    <p class="sec-meta">Director of Analytics · NCAA Division 1 · 2026 offseason →</p>
 
-    <!-- FLAGSHIP -->
-    <article class="card card--flagship">
-      <span class="card-tag">Flagship · Data platform</span>
-      <h3>BU Hockey Analytics Platform</h3>
 
-      <p>
+
+
+
+
+
+
+
+
+
+
+<div class="cgrid"><div class="ctext"><p>
         At Niagara, I'd already proven this approach on a lighter stack of Apps Scripts, Sheets and
         Tableau. At BU, I rebuilt it as a full data platform: ingesting Sportlogiq advanced stats
-        across all of NCAA Division 1, modelling them into coach-facing insight, and delivering it
-        as a lightweight website — no BI licence, no server, works on a phone at the rink.
-      </p>
-
-      <h4>Design principles</h4>
-      <ul>
-        <li><strong>Ingest league-wide, deliver team-narrow.</strong> Percentiles are meaningless without a full comparison population, so the pipeline pulls all of D1 and filters to BU only at the last step.</li>
-        <li><strong>Never impute missing data.</strong> A player who never killed a penalty has structurally absent PK stats, not zeros. The platform treats "no data" and "zero performance" as different facts, everywhere.</li>
-        <li><strong>Compare within a fair cohort.</strong> Raw stats reward physical maturity, so the model supports birth-year cohorts alongside full-roster views, and always separates forwards, defencemen and goalies.</li>
-      </ul>
-
-      <h4>What shipped</h4>
-      <ul>
-        <li>Ingestion layer pulling three distinct Sportlogiq data types (~190-stat comparison set, possession/xG/entries-and-exits, league reference data) with authentication, retry logic and full audit trails.</li>
-        <li>A raw → normalized → delivery database in long format, so adding a new statistic is a one-row insert rather than a schema migration.</li>
-        <li>A configurable weighting model letting coaches define what "good" means by position, with minimum ice-time gates so a player with a handful of shifts can't top a leaderboard by noise.</li>
-        <li>A no-dependency coach-facing site: player cards with areas-of-the-game breakdowns and PDF export, sortable ranking boards, and client-side ice-time sliders that recompute every ranking instantly with zero server.</li>
-        <li>A daily unattended refresh that pulls, rebuilds, regenerates and deploys once the season is live.</li>
-      </ul>
-
-      <h4>Sub-projects served from the same platform</h4>
-      <ul>
-        <li><strong>Junior-league scouting pilot</strong> — a second vendor's API proving out always-current rosters and an automatic "who was just added or traded" detector across 10 junior leagues (USHL, BCHL, AJHL, OJHL and six more).</li>
-        <li><strong>Pre-game report simplification</strong> — reduces the vendor's dense 30-page automated scouting PDF to a single readable tale-of-the-tape page a coach will actually read before puck drop.</li>
-      </ul>
-
-      <div class="delta">
-        <span class="delta-from">Fragile, unauditable spreadsheet stack</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">Traceable pipeline, refreshed daily, zero licence cost</span>
-      </div>
-
-      <div class="chips">
-        <span class="chip">~1,700 D1 players</span>
-        <span class="chip">63 teams</span>
-        <span class="chip">Python</span>
-        <span class="chip">SQL</span>
-        <span class="chip">Static site delivery</span>
-        <span class="chip">Cloudflare</span>
-        <span class="chip">Claude Code</span>
-      </div>
-
-      <div class="links">
-        <span class="gated">Code &amp; methodology available on request</span>
-      </div>
-    </article>
-
-    <!-- POWER PLAY -->
-    <article class="card">
-      <span class="card-tag">Research · Tactical</span>
-      <h3>Power play levers and league trends</h3>
-      <p>
-        A deep dive to find high-impact, <em>personnel-independent</em> levers for power play
-        performance — the levers that survive roster turnover, rather than the ones that were really
+        across all of NCAA Division 1, modeling them into coach-facing insight, and delivering it
+        as a lightweight website; no BI license, no server, works on a phone at the rink.
+      </p><h4>Design principles</h4><ul>
+<li><strong>Ingest league-wide, deliver team-narrow.</strong> Percentiles are meaningless without a full comparison population, so the pipeline pulls all of D1 and filters to BU only at the last step.</li>
+<li><strong>Never impute missing data.</strong> A player who never killed a penalty has structurally absent PK stats, not zeros. The platform treats "no data" and "zero performance" as different facts, everywhere.</li>
+<li><strong>Compare within a fair cohort.</strong> Raw stats reward physical maturity, so the model supports birth-year cohorts alongside full-roster views, and always separates forwards, defencemen and goalies.</li>
+</ul><h4>What shipped</h4><ul>
+<li>Ingestion layer pulling three distinct Sportlogiq data types (~190-stat comparison set, possession/xG/entries-and-exits, league reference data) with authentication, retry logic and full audit trails.</li>
+<li>A raw → normalized → delivery database in long format, so adding a new statistic is a one-row insert rather than a schema migration.</li>
+<li>A configurable weighting model letting coaches define what "good" means by position, with minimum ice-time gates so a player with a handful of shifts can't top a leaderboard by noise.</li>
+<li>A no-dependency coach-facing site: player cards with areas-of-the-game breakdowns and PDF export, sortable ranking boards, and client-side ice-time sliders that recompute every ranking instantly with zero server.</li>
+<li>A daily unattended refresh that pulls, rebuilds, regenerates and deploys once the season is live.</li>
+</ul><h4>Sub-projects served from the same platform</h4><ul>
+<li><strong>Junior-league scouting pilot.</strong> A second vendor's API proving out always-current rosters and an automatic "who was just added or traded" detector across 10 junior leagues (USHL, BCHL, AJHL, OJHL and six more), now tracking more than 20,000 players.</li>
+<li><strong>Pre-game report simplification.</strong> Reduces the vendor's dense 30-page automated scouting PDF to a single readable tale-of-the-tape page a coach will actually read before puck drop.</li>
+<li><strong>Post-game report.</strong> Takes Sportlogiq event-level and video data and shows what went well, what hurt us, the attacking keys to exploit and the defensive keys to keep in mind for the next game. It adds a detailed box score with advanced stats, a game-score model that ranks every player in the game against the others, a breakdown of how shots and expected goals were created by play type, a special teams breakdown and a shot map. Video support pulls every shot, the specific plays players made and the dangerous sequences to review.</li>
+<li><strong>Rosters and Movement.</strong> An always-current roster page across leagues that flags who was just added, traded or has left, and links each player to his card.</li>
+</ul><div class="delta">
+<span class="delta-from">Fragile, unauditable spreadsheet stack</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">Traceable pipeline, refreshed daily, zero license cost</span>
+</div><div class="chips">
+<span class="chip">3,500+ players</span>
+<span class="chip">63 teams</span>
+<span class="chip">Python</span>
+<span class="chip">SQL</span>
+<span class="chip">Static site delivery</span>
+<span class="chip">Cloudflare</span>
+<span class="chip">Claude Code</span>
+</div><h4>What a coach actually sees</h4><div class="links">
+<a href="https://thierrysavaria.github.io/hockey-analytics-platform-demo/">Live demo →</a>
+<a href="https://github.com/thierrysavaria/hockey-analytics-platform-demo">Repository →</a>
+<span class="gated">Production code &amp; real data available on request</span>
+</div></div><div class="cfigs"><figure class="fig">
+<img alt="A player card: rating with a three-season trend, areas of the game as percentile donuts, and what stands out versus what needs work." height="1084" loading="lazy" src="img/card-top.png" width="2272"/>
+<figcaption>One card per player. The rating carries its own multi-season trend, the six
+          areas are weight-weighted percentile blends, and the two columns underneath name the three
+          metrics he is best and worst at on this board. <b>Demo data: invented players.</b></figcaption>
+</figure><figure class="fig">
+<img alt="Ranking board listing players by rating, with team color chips." height="488" loading="lazy" src="img/ranking-board.png" width="1668"/>
+<figcaption>The same board, ranked. Moving a weight or a gate recomputes every
+            percentile in the browser.</figcaption>
+</figure><figure class="fig"><img alt="Post-game report: coach's summary, box score and video to review for one invented game." height="930" loading="lazy" src="img/postgame-report.png" width="1190"/><figcaption>Post-game report: coach's summary, box score and video to review (demo data).</figcaption></figure>
+<figure class="fig"><img alt="Post-game report: how chances were created, game flow and shot maps with blue line and goal line." height="1154" loading="lazy" src="img/postgame-shotmaps.png" width="1190"/><figcaption>Chances by play type, game flow and shot maps (demo data).</figcaption></figure>
+<figure class="fig"><img alt="Rosters and Movement: recently added and traded players with a sortable roster table." height="900" loading="lazy" src="img/rosters-movement.png" width="1190"/><figcaption>Rosters and Movement: adds, trades and departures (demo data).</figcaption></figure>
+</div></div></article>
+<!-- POWER PLAY -->
+<article class="card">
+<span class="card-tag">Research · Tactical</span>
+<h3>Power play levers and league trends</h3>
+<p>
+        A deep dive to find high-impact, <em>personnel-independent</em> levers for power play performance. These are the levers that survive roster turnover, rather than the ones that were really
         just a departing star.
       </p>
-      <p>
+<p>
         I integrated three seasons of Sportlogiq event data with iCE metrics and iNSiDE EDGE breakout
         data, defined elite power play cohorts on the dual criteria of PP% and xG/60, and evaluated
         52 variables using an ensemble of Lasso, Ridge and quantile regression. To separate systemic
@@ -424,355 +463,442 @@ a:focus-visible{outline:2px solid var(--goal-red);outline-offset:3px;border-radi
         validating the elite gap. Surviving variables then went through video review for tactical
         feasibility before anything reached a coach.
       </p>
-      <div class="delta">
-        <span class="delta-from">52 candidate variables</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">4 actionable, turnover-proof levers</span>
-      </div>
-      <div class="chips">
-        <span class="chip">Lasso / Ridge</span>
-        <span class="chip">Spearman</span>
-        <span class="chip">Quantile regression</span>
-        <span class="chip">OLS interaction model</span>
-        <span class="chip">Mann-Whitney</span>
-        <span class="chip">Video review</span>
-      </div>
-      <div class="links">
-        <span class="gated">Dashboard &amp; methodology available on request</span>
-      </div>
-    </article>
+<div class="delta">
+<span class="delta-from">52 candidate variables</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">4 actionable, turnover-proof levers</span>
+</div>
+<div class="chips">
+<span class="chip">Lasso / Ridge</span>
+<span class="chip">Spearman</span>
+<span class="chip">Quantile regression</span>
+<span class="chip">OLS interaction model</span>
+<span class="chip">Mann-Whitney</span>
+<span class="chip">Video review</span>
+</div>
+<div class="links">
+<span class="gated">Dashboard &amp; methodology available on request</span>
+</div>
+</article>
+<!-- PRE-SCOUT -->
+<article class="card">
+<span class="card-tag">Tooling · Pre-scout</span>
+<h3>Pre-scout and comparative dashboards</h3>
 
-    <!-- PRE-SCOUT -->
-    <article class="card">
-      <span class="card-tag">Tooling · Pre-scout</span>
-      <h3>Pre-scout and comparative dashboards</h3>
-      <p>
+
+
+
+
+<div class="cgrid"><div class="ctext"><p>
         Manual video review was the bottleneck in pre-scout. Using Sportlogiq event-level 5v5 data, I
-        classified offensive play into nine archetypes — split into rush and in-zone families — that
-        together accounted for 85% of total team expected goals, then built a platform showing both
+        classified offensive play into rush and in-zone play archetypes, then built a platform showing both
         seasonal and recent trends for an upcoming opponent. A companion build ran the same data
         league-wide to isolate elite team habits against the BU profile.
-      </p>
-      <div class="delta">
-        <span class="delta-from">Manual video review per opponent</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">Two automated dashboards, seasonal + recent form</span>
-      </div>
-      <div class="chips">
-        <span class="chip">9 offensive archetypes</span>
-        <span class="chip">85% of team xG</span>
-        <span class="chip">Event-level 5v5</span>
-      </div>
-      <div class="links">
-        <span class="gated">Dashboards available on request</span>
-      </div>
-    </article>
-
-    <!-- COMPARABLES -->
-    <article class="card">
-      <span class="card-tag">Recruiting · Comparables model</span>
-      <h3>CHL-to-NCAA player comparables</h3>
-      <p>
+      </p><div class="delta">
+<span class="delta-from">Manual video review per opponent</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">Two automated dashboards, seasonal + recent form</span>
+</div><div class="chips">
+<span class="chip">Rush and in-zone archetypes</span>
+<span class="chip">Event-level 5v5</span>
+</div><div class="links">
+<a href="https://thierrysavaria.github.io/hockey-analytics-platform-demo/dashboards/prescout.html">Live demo: pre-scout →</a>
+<a href="https://thierrysavaria.github.io/hockey-analytics-platform-demo/dashboards/tactical-analysis.html">Live demo: tactical report →</a>
+<span class="gated">Real dashboards available on request</span>
+</div></div><div class="cfigs"><figure class="fig">
+<img alt="Pre-scout dashboard for one opponent: share of chances off the rush versus in-zone, xG per shot, and an offensive-zone shot map." height="1524" loading="lazy" src="img/prescout.png" width="1760"/>
+<figcaption>Pre-scout: how an opponent creates chances, off the rush versus in-zone, and from where, with a last-five head-to-head. <b>Demo data, invented teams.</b></figcaption>
+</figure><figure class="fig">
+<img alt="Tactical analysis report: every team in the league ranked by xG per shot with one team highlighted, and three placeholder play types." height="1583" loading="lazy" src="img/tactical.png" width="1320"/>
+<figcaption>Tactical report: the whole league ranked by chance quality with one team highlighted, and the play types behind it (placeholders here). <b>Demo data.</b></figcaption>
+</figure></div></div></article>
+<!-- COMPARABLES -->
+<article class="card">
+<span class="card-tag">Recruiting · Comparables model</span>
+<h3>CHL-to-NCAA player comparables</h3>
+<p>
         With the first full season of CHL-to-NCAA transfer history available, I built a comparables
-        model anchored on players who'd already made a successful jump to college hockey — Ryder
-        Ritchie's transition to BU among them — to give the coaching staff standardized profiles for
+        model anchored on players who'd already made a successful jump to college hockey, Ryder Ritchie's transition to BU among them, to give the coaching staff standardized profiles for
         evaluating incoming CHL prospects, rather than scouting impressions alone.
       </p>
-      <div class="delta">
-        <span class="delta-from">Scouting impressions</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">36 metric-based comparables across 9 prospect profiles</span>
-      </div>
-      <div class="chips">
-        <span class="chip">9 prospect profiles</span>
-        <span class="chip">36 comparables</span>
-        <span class="chip">Sportlogiq tracking data</span>
-      </div>
-      <div class="links">
-        <span class="gated">Sportlogiq-derived — available on request</span>
-      </div>
-    </article>
-  </section>
-
-  <!-- ================= NIAGARA ================= -->
-  <section class="section wrap" id="niagara">
-    <div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Previous</span></div>
-    <h2 class="sec-title">Niagara University Purple Eagles</h2>
-    <p class="sec-meta">Hockey Operations Assistant · NCAA Division 1 · 2024–25, 2025–26</p>
-
-    <div class="prose" style="margin-bottom:32px">
-      <p>
+<div class="delta">
+<span class="delta-from">Scouting impressions</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">36 metric-based comparables across 9 prospect profiles</span>
+</div>
+<div class="chips">
+<span class="chip">9 prospect profiles</span>
+<span class="chip">36 comparables</span>
+<span class="chip">Sportlogiq tracking data</span>
+</div>
+<div class="links">
+<span class="gated">Sportlogiq-derived, available on request</span>
+</div>
+</article>
+</section>
+<!-- ================= NIAGARA ================= -->
+<section class="section wrap" id="niagara">
+<div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Previous</span></div>
+<h2 class="sec-title">Niagara University Purple Eagles</h2>
+<p class="sec-meta">Hockey Operations Assistant · NCAA Division 1 · 2024-25, 2025-26</p>
+<div class="prose" style="margin-bottom:32px">
+<p>
         I arrived with no analytics experience and no coding background. Over two seasons I took on
         eight major projects that turned hours of manual work into minutes, and left the program
         systems that keep running without me.
       </p>
-    </div>
+</div>
+<!-- CHL RANKINGS -->
+<article class="card">
+<span class="card-tag">Player evaluation · Recruiting</span>
+<h3>CHL analytical rankings</h3>
 
-    <!-- CHL RANKINGS -->
-    <article class="card">
-      <span class="card-tag">Player evaluation · Recruiting</span>
-      <h3>CHL analytical rankings</h3>
-      <p>
+
+
+
+
+
+
+
+
+
+
+
+<div class="cgrid"><div class="ctext"><p>
         When CHL players became NCAA-eligible in November, head coach Jason Lammers asked me to rank
-        every 20-year-old in the league. I built a weighted model from deliberately simple, explainable
-        metrics — chosen so I could tell a coach exactly what each one measured and why it mattered —
-        and folded the staff's own scouting notes in alongside the numbers, so they could see where
+        every 20-year-old in the league. I built a weighted model from deliberately simple, explainable metrics, chosen so I could tell a coach exactly what each one measured and why it mattered, and folded the staff's own scouting notes in alongside the numbers, so they could see where
         the eye test and the data disagreed.
-      </p>
-
-      <h4>Optimization 1.0 — automation and reach</h4>
-      <p>
+      </p><h4>Optimization 1.0: automation and reach</h4><p>
         I wrote an Apps Script scraper that authenticated into Sportlogiq, pulled the metrics and
         refreshed the rankings on a schedule. That let me broaden the metric set, generate alternate
         cuts by position, age group and game situation, and connect the output to a Tableau map
         highlighting strong players geographically near Niagara for summer visits.
-      </p>
-
-      <h4>Optimization 2.0 — after conference feedback</h4>
-      <p>
+      </p><h4>Optimization 2.0: after conference feedback</h4><p>
         I presented this work at the 2025 Sportlogiq Users Annual Conference and rebuilt it on the
         feedback. Ordinal position ranks became true percentiles on metric values, which exposes the
-        real gaps — a player at 2.0 xG/game sits at the 100th percentile while the next-best at 1.0
+        real gaps: a player at 2.0 xG/game sits at the 100th percentile while the next-best at 1.0
         falls to the 50th, a separation ordinal ranking hides completely. I then built a second
         scraper for Strength of Opposition and Strength of Teammates, shipping two complementary
-        versions: one using SOO differential as a simple 1–5 qualitative scale coaches could adjust
+        versions: one using SOO differential as a simple 1-5 qualitative scale coaches could adjust
         against mentally, and one folding SOO and SOT directly into the weighted model.
-      </p>
-
-      <div class="delta">
-        <span class="delta-from">20-hour manual process</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">Fully automated, refreshed weekly</span>
-      </div>
-      <div class="chips">
-        <span class="chip">1,000+ CHL players</span>
-        <span class="chip">Percentile scoring</span>
-        <span class="chip">SOO / SOT adjusted</span>
-        <span class="chip">Tableau</span>
-        <span class="chip">Google Apps Script</span>
-      </div>
-      <div class="links">
-        <span class="gated">Sportlogiq-derived — rankings and scraper available on request</span>
-      </div>
-    </article>
-
-    <!-- STATS UPDATES -->
-    <article class="card">
-      <span class="card-tag">Automation · Data pipeline</span>
-      <h3>Statistical updates across 19 leagues</h3>
-      <p>
+      </p><h4>The map: who can we realistically visit?</h4><p>
+        A program like Niagara cannot recruit on the strength of its name the way a Denver can, so I
+        added a Tableau map on top of the rankings: every forward plotted by home town, with a
+        distance-from-campus filter set to about 100 miles. It turned the list into a short, drivable
+        set of targets the staff could visit over the summer. Hovering any point showed the whole
+        profile: name, height, weight, birthplace, birth year, shooting hand, rating, rank in his
+        league, and his three best and three worst statistics. Color and size follow the rating: the
+        bigger and darker a point is, the higher that player ranked in the rankings, so the big dark points
+        are the ones to look at first. The sliders (distance, birth year, height, weight, league) cut the map down to the profile
+        the staff wanted.
+      </p><div class="delta">
+<span class="delta-from">20-hour manual process</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">Fully automated, refreshed weekly</span>
+</div><div class="chips">
+<span class="chip">1,000+ CHL players</span>
+<span class="chip">Percentile scoring</span>
+<span class="chip">SOO / SOT adjusted</span>
+<span class="chip">Tableau</span>
+<span class="chip">Google Apps Script</span>
+</div><div class="links">
+<span class="gated">Sportlogiq-derived, rankings and scraper available on request</span>
+</div></div><div class="cfigs"><figure class="fig">
+<img alt="Tableau map of forwards around Niagara, colored and sized by rating, with filters for distance, birth year, height, weight and league." height="778" loading="lazy" src="img/chl-map.png" width="1177"/>
+<figcaption>The recruiting map. Each circle is a forward; filters on the right narrow it to
+            the profile and the distance.</figcaption>
+</figure><figure class="fig">
+<img alt="Weighted ranking table of CHL players with rating, trend, birth date, draft status and hometown." height="561" loading="lazy" src="img/chl-rankings.png" width="1460"/>
+<figcaption>The ranking behind it: weighted rating, week-over-week trend, and the context
+            scouts ask for (birth date, draft status, hometown).</figcaption>
+</figure></div></div></article>
+<!-- STATS UPDATES -->
+<article class="card">
+<span class="card-tag">Automation · Data pipeline</span>
+<h3>Statistical updates across 19 leagues</h3>
+<p>
         The staff updated recruiting stats by copy-and-paste. I replaced that with two ingestion
         paths: Google Sheets <code>IMPORTHTML</code> against Elite Prospects for leagues it covered
         well, refreshed daily by macro; and Python scrapers for leagues like the USHL whose own sites
-        carry deeper data the coaches wanted — power play production, game-winning goals — with a
-        separate script for the NAHL, which stored its data differently from everyone else. I later
+        carry deeper data the coaches wanted (power play production, game-winning goals), with a separate script for the NAHL, which stored its data differently from everyone else. I later
         ported the Python logic into Apps Script so the whole thing ran natively inside the sheets.
       </p>
-      <div class="delta">
-        <span class="delta-from">2 hours weekly</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">Fully automated, daily</span>
-      </div>
-      <div class="chips">
-        <span class="chip">19 leagues</span>
-        <span class="chip">10,000+ players</span>
-        <span class="chip">Python</span>
-        <span class="chip">Google Apps Script</span>
-      </div>
-      <div class="links">
-        <a href="https://github.com/thierrysavaria/Stats-Update">Repository →</a>
-        <!-- ADD LINK: public Elite Prospects macro sheet, if you want it visible -->
-      </div>
-    </article>
+<div class="delta">
+<span class="delta-from">2 hours weekly</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">Fully automated, daily</span>
+</div>
+<div class="chips">
+<span class="chip">19 leagues</span>
+<span class="chip">10,000+ players</span>
+<span class="chip">Python</span>
+<span class="chip">Google Apps Script</span>
+</div>
+<div class="links">
+<a href="https://github.com/thierrysavaria/Stats-Update">Repository →</a>
+<!-- ADD LINK: public Elite Prospects macro sheet, if you want it visible -->
+</div>
+</article>
+<!-- TRANSFER PORTAL SQL -->
+<article class="card">
+<span class="card-tag">Data engineering · SQL</span>
+<h3>Transfer portal analytics dashboard</h3>
 
-    <!-- TRANSFER PORTAL SQL -->
-    <article class="card">
-      <span class="card-tag">Data engineering · SQL</span>
-      <h3>Transfer portal analytics dashboard</h3>
-      <p>
+
+
+
+
+<div class="cgrid"><div class="ctext"><p>
         Four years of College Hockey Insider portal data, cleaned into CSVs and loaded into a SQL
         database I designed for relational querying, then joined against Elite Prospects scoring
         stats. The queries surfaced conference-to-conference scoring equivalencies and identified
-        stat-inflating environments — the kind of thing a raw spreadsheet will never tell you. I
+        stat-inflating environments, the kind of thing a raw spreadsheet will never tell you. I
         shipped the output as an interactive HTML dashboard with live filtering by conference,
         position and performance.
-      </p>
-      <div class="delta">
-        <span class="delta-from">Flat multi-year spreadsheets</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">Queryable database + filterable dashboard</span>
-      </div>
-      <div class="chips">
-        <span class="chip">400+ players</span>
-        <span class="chip">SQL</span>
-        <span class="chip">HTML dashboard</span>
-      </div>
-      <div class="links">
-        <span class="gated">Built on paywalled data (College Hockey Insider) — available on request</span>
-      </div>
-    </article>
+      </p><div class="delta">
+<span class="delta-from">Flat multi-year spreadsheets</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">Queryable database + filterable dashboard</span>
+</div><div class="chips">
+<span class="chip">400+ players</span>
+<span class="chip">SQL</span>
+<span class="chip">HTML dashboard</span>
+</div><div class="links">
+<a href="https://thierrysavaria.github.io/hockey-analytics-platform-demo/dashboards/transfer-portal.html">Live demo →</a>
+<a href="https://github.com/thierrysavaria/transfer-portal-sql">SQL Server scripts →</a>
+<span class="gated">Real version built on paywalled data (College Hockey Insider), available on request</span>
+</div></div><div class="cfigs"><figure class="fig">
+<img alt="Transfer production dashboard: net talent flow by conference, stat-inflating programs and the developmental delta." height="1025" loading="lazy" src="img/transfer-portal.png" width="1320"/>
+<figcaption>Net talent flow, stat-inflating programs and the developmental delta, with a
+          production translator on the second tab. <b>Demo version: invented conferences, schools and numbers.</b></figcaption>
+</figure></div></div></article>
+<!-- NCAA SITUATIONAL -->
+<article class="card">
+<span class="card-tag">Player evaluation · Visualization</span>
+<h3>NCAA game-situation rankings and player cards</h3>
 
-    <!-- NCAA SITUATIONAL -->
-    <article class="card">
-      <span class="card-tag">Player evaluation · Visualization</span>
-      <h3>NCAA game-situation rankings and player cards</h3>
-      <p>
-        I adapted the CHL weighted model to the NCAA and split it four ways — all strengths, even
-        strength, power play and shorthanded — covering Niagara's roster and potential transfer
+
+
+
+
+<div class="cgrid"><div class="ctext"><p>
+        I adapted the CHL weighted model to the NCAA and split it four ways (all strengths, even strength, power play and shorthanded), covering Niagara's roster and potential transfer
         targets. Because four separate ranking tables is exactly the kind of deliverable a staff
         quietly stops opening, I built the output as dynamic Tableau player cards: one analytical
         profile per player, filterable and comparable across all four situations at once.
-      </p>
-      <div class="delta">
-        <span class="delta-from">Four separate ranking tables</span>
-        <span class="delta-arrow">→</span>
-        <span class="delta-to">One card per player, all situations at a glance</span>
-      </div>
-      <div class="chips">
-        <span class="chip">850+ NCAA players</span>
-        <span class="chip">4 game situations</span>
-        <span class="chip">Tableau</span>
-      </div>
-      <div class="links">
-        <span class="gated">Sportlogiq-derived — available on request</span>
-      </div>
-    </article>
-
-    <!-- COMPACT GRID -->
-    <div class="grid">
-
-      <article class="mini">
-        <span class="card-tag">Forecasting</span>
-        <h3>Projected goals model</h3>
-        <p>
+      </p><div class="delta">
+<span class="delta-from">Four separate ranking tables</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">One card per player, all situations at a glance</span>
+</div><div class="chips">
+<span class="chip">850+ NCAA players</span>
+<span class="chip">4 game situations</span>
+<span class="chip">Tableau</span>
+</div><div class="links">
+<span class="gated">Sportlogiq-derived, real cards available on request</span>
+</div></div><div class="cfigs"><figure class="fig">
+<img alt="A player card in the style of the original Tableau cards: bio, rating and rank, top three strengths and weaknesses as donuts, and a scouting note." height="762" loading="lazy" src="img/scouting-card.png" width="1140"/>
+<figcaption>A card in the same layout, rebuilt with an invented player. Bio on the left, rating and
+          rank in the middle, three best and three worst areas on the right, the staff's note underneath,
+          and AS / ES / PP / SH buttons that switch every number to that game situation.</figcaption>
+</figure></div></div></article>
+<!-- COMPACT GRID -->
+<div class="grid">
+<article class="mini">
+<span class="card-tag">Forecasting</span>
+<h3>Projected goals model</h3>
+<p>
           Eight NCAA seasons of player production, used to derive average year-over-year growth by
-          class — refined with goal-scoring tiers, since a freshman who scored 2 and one who scored 10
+          class, refined with goal-scoring tiers, since a freshman who scored 2 and one who scored 10
           don't grow the same way. Individual prediction stayed noisy, as NCAA production swings hard
           season to season; team-level aggregation held up well.
         </p>
-        <div class="delta">
-          <span class="delta-from">No forecast</span>
-          <span class="delta-arrow">→</span>
-          <span class="delta-to">Within 5.5 goals over 37 games</span>
-        </div>
-      </article>
-
-      <article class="mini">
-        <span class="card-tag">Recruiting · Roster</span>
-        <h3>NCAA depth charts</h3>
-        <p>
+<div class="delta">
+<span class="delta-from">No forecast</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">Within 5.5 goals over 37 games</span>
+</div>
+</article>
+<article class="mini">
+<span class="card-tag">Recruiting · Roster</span>
+<h3>NCAA depth charts</h3>
+<p>
           With transfer portal movement rising and a 26-player roster cap in play, I extended
           Niagara's own depth chart model across the major conferences to surface transfer candidates
           and freshmen at decommitment risk before they moved.
         </p>
-        <div class="delta">
-          <span class="delta-from">Reactive portal monitoring</span>
-          <span class="delta-arrow">→</span>
-          <span class="delta-to">200+ players flagged in advance</span>
-        </div>
-      </article>
-
-      <article class="mini">
-        <span class="card-tag">Player evaluation</span>
-        <h3>U Sports analytical rankings</h3>
-        <p>
+<div class="delta">
+<span class="delta-from">Reactive portal monitoring</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">200+ players flagged in advance</span>
+</div>
+</article>
+<article class="mini">
+<span class="card-tag">Player evaluation</span>
+<h3>U Sports analytical rankings</h3>
+<p>
           Same weighted approach, harder data problem: Sportlogiq doesn't cover U Sports, so I worked
           from InStat and calculated win shares, converting them through Thibaud Châtel's NHLe
-          equivalents to make U Sports output comparable to the NCAA. Scoped to 2001–03 birth years in
+          equivalents to make U Sports output comparable to the NCAA. Scoped to 2001-03 birth years in
           consultation with the staff, since older players were mostly turning pro.
         </p>
-        <div class="delta">
-          <span class="delta-from">No U Sports visibility</span>
-          <span class="delta-arrow">→</span>
-          <span class="delta-to">700 players ranked; 2 recruits signed</span>
-        </div>
-      </article>
-
-      <article class="mini">
-        <span class="card-tag">Automation · Data quality</span>
-        <h3>Missing players adjustment</h3>
-        <p>
+<div class="delta">
+<span class="delta-from">No U Sports visibility</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">700 players ranked; 2 recruits signed</span>
+</div>
+</article>
+<article class="mini">
+<span class="card-tag">Automation · Data quality</span>
+<h3>Missing players adjustment</h3>
+<p>
           Players moved between teams and leagues faster than the transfer board caught them. I wrote
           two families of scripts against team roster APIs: one refreshing every roster in a league,
           another detecting and appending only the players missing from our sheets, with the
           attributes the staff needed already filled in.
         </p>
-        <div class="delta">
-          <span class="delta-from">Manual gap-hunting</span>
-          <span class="delta-arrow">→</span>
-          <span class="delta-to">500+ players recovered in hours</span>
-        </div>
-        <div class="links">
-          <a href="https://github.com/thierrysavaria/Missing-Players-and-Roster-Updates">Repository →</a>
-        </div>
-      </article>
-
-      <article class="mini">
-        <span class="card-tag">Automation · Monitoring</span>
-        <h3>Transactions and commitments</h3>
-        <p>
+<div class="delta">
+<span class="delta-from">Manual gap-hunting</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">500+ players recovered in hours</span>
+</div>
+<div class="links">
+<a href="https://github.com/thierrysavaria/Missing-Players-and-Roster-Updates">Repository →</a>
+</div>
+</article>
+<article class="mini">
+<span class="card-tag">Automation · Monitoring</span>
+<h3>Transactions and commitments</h3>
+<p>
           Weekly manual tracking of CHL, NCAA and U Sports movement, replaced by two scripts: one
           updating a player's team on an intra-league trade or appending him wholesale on a
-          cross-league move, another writing in the university he committed to — including players
+          cross-league move, another writing in the university he committed to, including players
           signing ECHL deals at the end of their college season. Both log their own actions so the
           staff can audit what changed.
         </p>
-        <div class="delta">
-          <span class="delta-from">2 hours weekly</span>
-          <span class="delta-arrow">→</span>
-          <span class="delta-to">30 minutes, with a path to full automation</span>
-        </div>
-        <div class="links">
-          <a href="https://github.com/thierrysavaria/Transfer-and-Commitments-Update">Repository →</a>
-        </div>
-      </article>
-
-    </div>
-
-    <div class="note">
-      <p>
-        <strong>A note on access.</strong> Several projects here are built on Sportlogiq or InStat
-        data under Niagara's and Boston University's licences, or contain live recruiting
+<div class="delta">
+<span class="delta-from">2 hours weekly</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">30 minutes, with a path to full automation</span>
+</div>
+<div class="links">
+<a href="https://github.com/thierrysavaria/Transfer-and-Commitments-Update">Repository →</a>
+</div>
+</article>
+</div>
+<div class="note">
+<p>
+<strong>A note on access.</strong> Several projects here are built on Sportlogiq or InStat
+        data under Niagara's and Boston University's licenses, or contain live recruiting
         intelligence belonging to those programs. Those outputs aren't mine to publish, so they're
-        marked available on request — I'm glad to walk through methodology, modelling decisions and
-        code in conversation. Everything built on public data sources is linked directly.
+        marked available on request. I'm glad to walk through methodology, modeling decisions and
+        code in conversation. Everything built on public data sources is linked directly, and where
+        the <em>design</em> of a deliverable is the interesting part rather than the data behind it,
+        I've published a working demo running on invented players instead.
       </p>
-    </div>
-  </section>
+</div>
+</section>
+<!-- ================= INDEPENDENT ================= -->
+<section class="section wrap" id="research">
+<div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Research</span></div>
+<h2 class="sec-title">Research on public data</h2>
+<p class="sec-meta">Published in full: code, method and findings. Team work is credited as such.</p>
+<article class="card">
+<span class="card-tag">NLP</span>
+<h3>Artificial risers and fallers in the NHL draft</h3>
 
-  <!-- ================= TOOLKIT ================= -->
-  <section class="section wrap" id="toolkit">
-    <div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Toolkit</span></div>
-    <h2 class="sec-title">How I work</h2>
-    <p class="sec-meta">Tools in service of a decision, not the other way round</p>
 
-    <div class="kit">
-      <div class="kit-col">
-        <h4>Data</h4>
-        <p>
+
+
+
+
+
+
+
+
+<div class="cgrid"><div class="ctext"><p>
+        Public draft boards keep moving between the end of a season and draft day. Some prospects
+        climb ten spots in a window with comparatively little hockey. This was a two-part group
+        project for a McGill text analytics course. I rebuilt the public consensus at four points in
+        the draft year and isolated the players who moved when there was little new on-ice evidence to
+        move them. A teammate then collected Reddit and news coverage for 22 of those prospects and
+        tested whether attention tracked the moves, using my mover list as the starting point.
+      </p><p>
+        One of the boards was Elite Prospects' YouTube ranking list, so I had to run NLP on the video transcript to recover the ranked order. Names it could not resolve went to a human review table rather than being guessed.
+      </p><h4>Did the coverage go with the moves?</h4><p>
+        Mostly in volume, not in tone. Counting each player's Reddit mentions per day after mid-April
+        against before it, the prospects who rose were discussed far more than those who fell
+        (median 13× against 3×, game threads removed), and the lift lines up with the size of the move
+        (Spearman ρ = −0.67 across 21 players). Google News volume did not (ρ = −0.08), and fan tone,
+        scored by a model chosen against 108 hand-labeled comments, did not track the moves either.
+        The result leans on two risers who played late into the spring, and among players with no new
+        games at all it is weaker and not significant, so it reads as an association in one draft class,
+        not a cause.
+      </p><div class="delta">
+<span class="delta-from">Boards in four incompatible formats</span>
+<span class="delta-arrow">→</span>
+<span class="delta-to">1,235 placements, 415 prospects, 23 unanimous movers isolated</span>
+</div><div class="chips">
+
+<span class="chip">Reddit + news coverage</span>
+<span class="chip">RoBERTa vs VADER, hand-labeled</span>
+<span class="chip">Transcript NLP</span>
+<span class="chip">Metaphone + rapidfuzz</span>
+<span class="chip">Isotonic calibration</span>
+<span class="chip">Median rank error 1.0</span>
+<span class="chip">Python</span>
+</div><div class="links">
+<a href="https://github.com/thierrysavaria/nhl-draft-ranking-inflation">Repository, full team project →</a>
+</div></div><div class="cfigs"><figure class="fig">
+<img alt="Two line charts tracking consensus rank across four waves for the unanimous risers and fallers." height="853" loading="lazy" src="img/draft-consensus.png" width="1600"/>
+<figcaption>Consensus rank across the year for every unanimous mover. The shaded band is
+          the end-of-season to pre-draft window, the stretch with comparatively little hockey in it.</figcaption>
+</figure><figure class="fig">
+<img alt="Left: ranks recovered from video transcripts against hand-verified ranks. Right: mangled speech-to-text tokens matched to prospect names." height="640" loading="lazy" src="img/nlp-transcript.png" width="1600"/>
+<figcaption>Transcript NLP. Ranks recovered from video transcripts land within a place of the
+            hand-verified answer at the median, and mangled names resolve through phonetic and context matching.</figcaption>
+</figure><figure class="fig">
+<img alt="Dumbbell chart of prospects who rose on every board between the end of the season and the draft, with the club days and national-team play after mid-April." height="603" loading="lazy" src="img/nlp-movers.png" width="1600"/>
+<figcaption>The question the pipeline exists to answer: who rose on every board after the season
+            ended? Gold marks a club season that was over within 10 days of mid-April. National-team play after that is listed beside each name, because almost nobody had a fully quiet window.</figcaption>
+</figure><figure class="fig">
+<img alt="Scatter of Reddit mention lift against rank change for 22 prospects: risers sit top right, fallers bottom left." height="900" loading="lazy" src="img/nlp-media-lift.png" width="1500"/>
+<figcaption>Reddit attention after mid-April against rank change (all threads, ρ = −0.61; −0.67 without game threads). Risers (blue) were discussed
+          much more than fallers (orange); the pink diamond is a contrast case whose move came with an
+          off-ice controversy.</figcaption>
+</figure></div></div></article>
+</section>
+<!-- ================= TOOLKIT ================= -->
+<section class="section wrap" id="toolkit">
+<div class="sec-rule"><span class="sec-dot"></span><span class="sec-label">Toolkit</span></div>
+<h2 class="sec-title">How I work</h2>
+<p class="sec-meta">Tools in service of a decision, not the other way round</p>
+<div class="kit">
+<div class="kit-col">
+<h4>Data</h4>
+<p>
           Python, SQL, Google Apps Script, Java. Vendor API ingestion with authentication, retry
           logic and audit trails. Long-format schema design that survives new metrics.
         </p>
-      </div>
-      <div class="kit-col">
-        <h4>Modelling</h4>
-        <p>
+</div>
+<div class="kit-col">
+<h4>Modeling</h4>
+<p>
           Weighted evaluation models, percentile scoring against gated populations, Lasso and Ridge
           regression, quantile regression, OLS interaction models, non-parametric testing.
         </p>
-      </div>
-      <div class="kit-col">
-        <h4>Delivery</h4>
-        <p>
+</div>
+<div class="kit-col">
+<h4>Delivery</h4>
+<p>
           Tableau, static coach-facing sites, interactive HTML dashboards, PDF exports. Built for a
           phone at the rink, not a desk.
         </p>
-      </div>
-    </div>
-
-    <div class="note">
-      <p>
-        A lot of the real work on this platform wasn't building features — it was catching subtle
+</div>
+</div>
+<div class="note">
+<p>
+        A lot of the real work on this platform wasn't building features. It was catching subtle
         data-integrity issues that a general software engineer could easily miss but that matter to
         anyone who knows the sport: stats pooled the wrong way, a metric scored backwards, a
         percentile pool that didn't respond correctly to a filter. Catching those takes hockey
@@ -780,26 +906,31 @@ a:focus-visible{outline:2px solid var(--goal-red);outline-offset:3px;border-radi
         check it against what the staff already believes about their own roster, and treat
         disagreements as things to investigate, not to explain away.
       </p>
-    </div>
-  </section>
-
-  <!-- ================= CONTACT ================= -->
-  <footer class="foot wrap" id="contact">
-    <h2>Let's talk hockey.</h2>
-    <p>
+</div>
+</section>
+<!-- ================= CONTACT ================= -->
+<footer class="foot wrap" id="contact">
+<h2>Let's talk hockey.</h2>
+<p>
       Open to analytics roles with NHL clubs after my Master's, and always happy to talk through
       methodology with people working on the same problems.
     </p>
-    <div class="foot-links">
-      <a href="https://www.linkedin.com/in/thierrysavaria/">LinkedIn →</a>
-      <a href="https://github.com/thierrysavaria">GitHub →</a>
-      <a href="mailto:thierry.savaria1@gmail.com">Email →</a>
-    </div>
-    <p class="foot-fine">References available on request.</p>
-    <p class="foot-fine">Design assisted by Claude AI.</p>
-  </footer>
-
+<div class="foot-links">
+<a href="https://www.linkedin.com/in/thierrysavaria/">LinkedIn →</a>
+<a href="https://github.com/thierrysavaria">GitHub →</a>
+<a href="mailto:thierry.savaria1@gmail.com">Email →</a>
+</div>
+<p class="foot-fine">References available on request.</p>
+<p class="foot-fine">Design assisted by Claude AI.</p>
+</footer>
 </main>
-
+<div class="lb" id="lb" role="dialog" aria-label="Enlarged screenshot"><img alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.addEventListener('click',function(e){var t=e.target;
+if(t.matches&&t.matches('.fig img')){im.src=t.src;im.alt=t.alt;lb.classList.add('on');}
+else if(lb.classList.contains('on')){lb.classList.remove('on');}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});})();
+</script>
 </body>
 </html>
